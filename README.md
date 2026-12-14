@@ -1,8 +1,8 @@
 # Flood explorer
 
 Four floods on ungauged Portuguese catchments and what drove each model's streamflow:
-the paper's TFT (Francisco et al., 2026, J. Hydrol. 681, 136642), δHBV, δHBV-TFT with
-ERA5-Land and with MSWX forcing, and the paper's calibrated HBV. Each network is the
+the TFT of Francisco & Matos (2026, J. Hydrol. 681, 136642), δHBV, δHBV-TFT with
+ERA5-Land and with MSWX forcing, and the calibrated HBV of the same paper. Each network is the
 repetition with the best spatial-validation NSE in its fold.
 
 Open it at https://rafael3442.github.io/flood-explorer/

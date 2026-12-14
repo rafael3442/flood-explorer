@@ -152,7 +152,7 @@ td .tag { font-family: var(--text); font-size: 0.7rem; color: var(--accent); bor
 
   <section class="grid">
     <div class="panel" id="tftCard">
-      <h2>TFT (paper)</h2>
+      <h2>TFT (Francisco &amp; Matos, 2026)</h2>
       <p class="sub" id="tftSub"></p>
       <div id="tftBody"></div>
     </div>
@@ -247,11 +247,11 @@ const DATA = {"events":[{"code":"05K/01H","theta":2,"window":["2010-12-21","2011
       `Observed peak ${pk.obs.toFixed(0)} L s⁻¹ km⁻² on ${fmtDay(pk.date)}${rank}. Each network is the repetition (of 10) with the best ` +
       `spatial-validation NSE in this fold (the paper's rule); none of them saw this catchment's streamflow.`;
     const rowsDef = [
-      ['TFT-paper', 'TFT (paper)', '--tft', 'ERA5-Land', 'the paper\'s pick', '–', 'median at lead 3'],
+      ['TFT-paper', 'TFT (Francisco & Matos, 2026)', '--tft', 'ERA5-Land', 'the paper\'s pick', '–', 'median at lead 3'],
       ['dHBV-TFT-base', 'δHBV-TFT', '--dtft', 'ERA5-Land', `rep ${T.rep}`, T.S.toFixed(3), ''],
       ['dHBV-TFT-base-MSWX', 'δHBV-TFT (MSWX)', '--mswx', 'MSWX', `rep ${M.rep}`, M.S.toFixed(3), ''],
       ['dHBV-base', 'δHBV', '--dhbv', 'ERA5-Land', `rep ${L.rep}`, L.S.toFixed(3), ''],
-      ['HBV-paper', 'HBV (paper)', '--hbv', 'ERA5-Land', 'calibrated on this catchment', '–', 'benchmark, not ungauged'],
+      ['HBV-paper', 'HBV (Francisco & Matos, 2026)', '--hbv', 'ERA5-Land', 'calibrated on this catchment', '–', 'benchmark, not ungauged'],
     ];
     const nses = rowsDef.slice(0, 4).map(r => pk.models[r[0]].nse).filter(v => v != null);
     const best = Math.max(...nses);
@@ -272,7 +272,7 @@ const DATA = {"events":[{"code":"05K/01H","theta":2,"window":["2010-12-21","2011
     const box = (v, label) => `<span><i class="bar-key" style="background:${css(v)}"></i>${label}</span>`;
     document.getElementById('legend').innerHTML =
       line('--obs', 'Observed') + line('--tft', 'TFT median (bands 5–95 %, 25–75 %)') + line('--dtft', 'δHBV-TFT') +
-      line('--mswx', 'δHBV-TFT (MSWX)', 'dashdot') + line('--dhbv', 'δHBV', 'dash') + line('--hbv', 'HBV (paper)', 'dot') +
+      line('--mswx', 'δHBV-TFT (MSWX)', 'dashdot') + line('--dhbv', 'δHBV', 'dash') + line('--hbv', 'HBV (Francisco & Matos, 2026)', 'dot') +
       box('--p', 'Precipitation') + box('--t', 'Temperature (MSWX dashed)') + box('--pet', 'PET (MSWX dashed)') +
       (TP ? box('--season', 'Season sin (cos dashed)') : '') + box('--q0', 'Quick flow Q0') + box('--q1', 'Interflow Q1') + box('--q2', 'Baseflow Q2');
   }
@@ -353,7 +353,7 @@ const DATA = {"events":[{"code":"05K/01H","theta":2,"window":["2010-12-21","2011
     };
     band('0.05', '0.95', 0.14, 'TFT 5–95 %'); band('0.25', '0.75', 0.28, 'TFT 25–75 %');
     lineT('q', X, D.tft_q['0.5'], 'TFT median', tft, { line: { color: tft, width: 2 } });
-    lineT('q', X, D.hbv_paper, 'HBV (paper)', css('--hbv'), { line: { color: css('--hbv'), width: 2, dash: 'dot' } });
+    lineT('q', X, D.hbv_paper, 'HBV (Francisco & Matos, 2026)', css('--hbv'), { line: { color: css('--hbv'), width: 2, dash: 'dot' } });
     for (const [key, label, v, dash] of [...NETS].reverse())
       lineT('q', X, D.models[key].fluxes.streamflow, label, css(v), { line: { color: css(v), width: key === 'dHBV-base' ? 2 : 2.2, dash } });
     tr.push({ x: X, y: D.obs, name: 'Observed', yaxis: ax('q'), type: 'scatter', mode: 'lines+markers', line: { color: css('--obs'), width: 1.6 },
@@ -489,7 +489,7 @@ const DATA = {"events":[{"code":"05K/01H","theta":2,"window":["2010-12-21","2011
   function flowTable() {
     const i = state.i, d = dates[i];
     document.getElementById('flowSub').textContent = `${fmtDay(d)}. Flows in L s⁻¹ km⁻² (1 mm d⁻¹ = 11.57), other fluxes in mm d⁻¹.`;
-    const rowsQ = [['Observed', f1(D.obs[i])], ['TFT median (lead 3)', f1(D.tft_q['0.5'][i])], ['HBV (paper)', f1(D.hbv_paper[i])]];
+    const rowsQ = [['Observed', f1(D.obs[i])], ['TFT median (lead 3)', f1(D.tft_q['0.5'][i])], ['HBV (Francisco & Matos, 2026)', f1(D.hbv_paper[i])]];
     const F = (m, k, dig = 1) => { const v = m.fluxes[k][i]; return v == null ? '–' : v.toFixed(dig); };
     const comp = [['Streamflow', 'streamflow', 1], ['Quick flow Q0', 'srflow', 1], ['Interflow Q1', 'ssflow', 1], ['Baseflow Q2', 'gwflow', 1],
       ['Actual ET', 'AET_hydro', 2], ['Recharge to upper zone', 'recharge', 2], ['Percolation', 'percolation', 2], ['Capillary rise', 'capillary', 2],
@@ -502,7 +502,7 @@ const DATA = {"events":[{"code":"05K/01H","theta":2,"window":["2010-12-21","2011
   function staticsCard() {
     const list = w => Object.entries(w).sort((a, b) => b[1] - a[1]).map(([k, v]) => [STATIC_LABEL[k] || k, v, css('--accent')]);
     const block = (title, w) => `<div><h3>${title}</h3>${bars(list(w), Math.max(...Object.values(w)))}</div>`;
-    document.getElementById('statics').innerHTML = (TP ? block('TFT (paper), 8 statics', TP.static) : '') +
+    document.getElementById('statics').innerHTML = (TP ? block('TFT (Francisco & Matos, 2026), 8 statics', TP.static) : '') +
       block('δHBV-TFT, 11 statics', T.vsn_static) + block('δHBV-TFT (MSWX), 11 statics', M.vsn_static);
   }
 
@@ -540,19 +540,19 @@ const DATA = {"events":[{"code":"05K/01H","theta":2,"window":["2010-12-21","2011
                   : `<td class="note">none</td>${NETS.map(() => '<td></td>').join('')}`) + `<td class="meaning">${r.meaning}</td></tr>`).join('');
     document.getElementById('parTable').innerHTML = `<table><thead>${head}</thead><tbody>${rowsP}</tbody></table>` +
       `<p class="note">Hover a row for what the parameter does. Ticks: ${NETS.map(n => `<i class="bar-key" style="background:${css(n[2])}"></i>${n[1]}`).join(' ')}.</p>` +
-      `<h3>HBV (paper): eWaterCycle HBV-bmi, calibrated on this catchment (calibration NSE ${HP.nse.toFixed(2)})</h3>` +
+      `<h3>HBV (Francisco & Matos, 2026): eWaterCycle HBV-bmi, calibrated on this catchment (calibration NSE ${HP.nse.toFixed(2)})</h3>` +
       `<p class="note">A different HBV structure, so only some parameters have a counterpart in δHBV's HBV 1.1p, and the counterparts are not identical. One value for the whole record.</p>` +
-      `<table><thead><tr><th>Parameter</th><th>Unit</th><th>HBV (paper)</th><th>Closest in HBV 1.1p</th>${NETS.map(n => `<th>${n[1]}</th>`).join('')}<th style="text-align:left">Meaning</th></tr></thead><tbody>${paperRows}</tbody></table>`;
+      `<table><thead><tr><th>Parameter</th><th>Unit</th><th>HBV (Francisco & Matos, 2026)</th><th>Closest in HBV 1.1p</th>${NETS.map(n => `<th>${n[1]}</th>`).join('')}<th style="text-align:left">Meaning</th></tr></thead><tbody>${paperRows}</tbody></table>`;
   }
 
   function notes() {
     const tftNote = TP
-      ? `<li><b>TFT (paper)</b>: weights of the paper's selected network for this fold (${TP.run.replace(/^.*\((.*)\)$/, '$1')}), from pytorch-forecasting's interpret_output, for production days P = ${fmtDay(TP.P[0])} – ${fmtDay(TP.P[TP.P.length - 1])}. For 05K/01H they equal the paper's supplementary export (Tethys-tft attention_05K_01H). Encoder weights are the mean over its 16 encoder days (P − 15 … P), decoder weights the mean over its 3 forecast days (P + 1 … P + 3). Encoder day −1 is P, the last day before the forecast (pytorch-forecasting convention); the supplementary peak_attention_lag.csv places the lags one day earlier. The TFT gets observed rain and temperature on its forecast days as known inputs, and no past streamflow.</li>
+      ? `<li><b>TFT (Francisco & Matos, 2026)</b>: weights of the paper's selected network for this fold (${TP.run.replace(/^.*\((.*)\)$/, '$1')}), from pytorch-forecasting's interpret_output, for production days P = ${fmtDay(TP.P[0])} – ${fmtDay(TP.P[TP.P.length - 1])}. For 05K/01H they equal the paper's supplementary export (Tethys-tft attention_05K_01H). Encoder weights are the mean over its 16 encoder days (P − 15 … P), decoder weights the mean over its 3 forecast days (P + 1 … P + 3). Encoder day −1 is P, the last day before the forecast (pytorch-forecasting convention); the supplementary peak_attention_lag.csv places the lags one day earlier. The TFT gets observed rain and temperature on its forecast days as known inputs, and no past streamflow.</li>
       <li><b>Placement</b>: "forecast day" puts each TFT row on P + 3, the day its lead-3 forecast describes, so it lines up with the δHBV-TFT rows of the same day. "Production day" puts it on P, as in the paper's figure.</li>
       <li><b>TFT attention row</b>: one attention row per production day, mean of the 4 heads. As in pytorch-forecasting's default, that row is the query of the first forecast day, so it may differ from the attention behind the lead-3 value.</li>`
-      : `<li><b>TFT (paper)</b>: its lead-3 forecast from the paper's public repository. Its variable selection and attention are not available for this event.</li>`;
+      : `<li><b>TFT (Francisco & Matos, 2026)</b>: its lead-3 forecast from the paper's public repository. Its variable selection and attention are not available for this event.</li>`;
     document.getElementById('notes').innerHTML = `<h2>How to read it</h2><ul>
-      <li><b>Which runs</b>: per fold, each network is the repetition (of 10) with the highest mean NSE over the fold's spatial-validation catchments at lead 3 (the paper's rule). The TFT is the paper's own pick. HBV (paper) is calibrated on this catchment, so it is a benchmark, not an ungauged model.</li>
+      <li><b>Which runs</b>: per fold, each network is the repetition (of 10) with the highest mean NSE over the fold's spatial-validation catchments at lead 3 (the paper's rule). The TFT is the paper's own pick. HBV (Francisco & Matos, 2026) is calibrated on this catchment, so it is a benchmark, not an ungauged model.</li>
       <li><b>Events</b>: picked from the largest flood of each hydrological year in the 46 test catchments up to September 2014 (end of the paper TFT's public forecasts), where the selected TFT or δHBV models reproduced the peak. 05K/01H is the storm studied first.</li>
       <li><b>Variable selection (VSN)</b> is a softmax gate on each input's learned embedding. It shows how the network routes each input, not how much each input changes the output. Weights sum to 100 % within a block.</li>
       ${tftNote}
